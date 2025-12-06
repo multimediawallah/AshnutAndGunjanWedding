@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- FIX FOR MOBILE ZOOM ISSUE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Wedding Itinerary – Ashnut &amp; Gunjan</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top, #ffe7f0, #fff7e7 40%, #ffe9ff 85%);
+      --card-bg: #fffdf8;
+      --primary: #ff4f7b;
+      --primary-deep: #d12255;
+      --accent-yellow: #ffb300;
+      --accent-orange: #ff7a3c;
+      --text-main: #3d2432;
+      --text-soft: #7a4a5f;
+      --border-soft: #ffd1dd;
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.18);
+      --radius-xl: 32px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-gradient);
+      font-family: "Poppins", system-ui, sans-serif;
+      color: var(--text-main);
+    }
+
+    .phone-frame {
+      max-width: 540px;
+      margin: 16px auto;
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+    }
+
+    .scroll-area {
+      background:
+        linear-gradient(180deg, #fff7fb 0%, #fffdf9 40%, #ffece4 100%),
+        url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffe1ec' fill-opacity='0.6'%3E%3Ccircle cx='8' cy='8' r='2'/%3E%3Ccircle cx='80' cy='40' r='1.6'/%3E%3Ccircle cx='120' cy='120' r='1.8'/%3E%3Ccircle cx='40' cy='120' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, 220px 220px;
+    }
+
+    .top-header {
+      position: relative;
+      padding: 18px 20px 22px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .top-header::before {
+      content: "";
+      position: absolute;
+      inset: -120px -80px 20px;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255,204,229,0.9) 0, transparent 60%),
+        radial-gradient(circle at 90% 0%, rgba(255,200,144,0.95) 0, transparent 60%),
+        linear-gradient(180deg, rgba(255,238,194,0.9), transparent 80%);
+      border-bottom-left-radius: 999px;
+      border-bottom-right-radius: 999px;
+      z-index: -1;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed rgba(255, 117, 79, 0.7);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .couple-name {
+      font-family: "Great Vibes", cursive;
+      font-size: 40px;
+      color: var(--primary-deep);
+      margin: 2px 0 4px;
+    }
+
+    .subline {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .chip-row {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255,165,0,0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+    }
+
+    .timeline {
+      padding: 8px 18px 20px;
+    }
+
+    .day-block {
+      margin-top: 18px;
+      padding: 14px 12px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.92);
+      border: 2px solid rgba(255,193,218,0.9);
+      box-shadow: 0 16px 32px rgba(255,95,131,0.08);
+    }
+
+    .day-label-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .day-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffe0f2, #fff0d2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .date-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .events {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-card {
+      display: flex;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 18px;
+      background: #fffdfb;
+      border: 1px solid rgba(255,202,218,0.9);
+    }
+
+    .event-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 20%, #ffe7ff, #ffc0dd);
+      font-size: 22px;
+      box-shadow: 0 10px 18px rgba(255,105,180,0.25);
+    }
+
+    .event-title { font-size: 15px; font-weight: 700; }
+
+    .event-meta { font-size: 12px; color: var(--text-soft); }
+
+    .event-note {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--text-soft);
+    }
+
+    .bottom-area {
+      padding: 6px 18px 18px;
+      text-align: center;
+    }
+
+    .blessing-text {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .blessing-text span {
+      color: var(--primary-deep);
+      font-weight: 600;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-orange));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 14px 35px rgba(209,34,85,0.5);
+    }
+
+    .cta-caption {
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 600px) {
+      .phone-frame {
+        margin: 0;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .timeline,
+      .bottom-area {
+        padding: 8px 14px 18px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .couple-name { font-size: 34px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="phone-frame">
+    <div class="scroll-area">
+
+      <header class="top-header">
+        <div class="tag-pill">
+          💃 Shaadi Shenanigans 🕺
+        </div>
+        <h1 class="couple-name">Ashnut &amp; Gunjan</h1>
+        <div class="subline">12th – 14th February 2026 · Kolkata, India</div>
+
+        <div class="chip-row">
+          <div class="chip"><span class="dot"></span> Big Fat Indian Wedding</div>
+          <div class="chip">🪔 Dhol · Dhamaka · Drama</div>
+        </div>
+      </header>
+
+      <main class="timeline">
+
+        <!-- Day 1 -->
+        <section class="day-block">
+          <div class="day-label-row">
+            <div class="day-label">🌅 Day 1 · Thursday</div>
+            <div class="date-pill">12 Feb 2026</div>
+          </div>
+
+          <div class="events">
+            <div class="event-card">
+              <div class="event-icon">🏨</div>
+              <div>
+                <div class="event-title">Check-ins</div>
+                <div class="event-meta">The Westin Kolkata Rajarhat · 3:00 PM onwards</div>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-icon">🌸</div>
+              <div>
+                <div class="event-title">Mayra Ceremony</div>
+                <div class="event-meta">Saawariya Banquet · 5:30 PM onwards</div>
+                <p class="event-note">Hi-tea followed by dinner · Get your mehfil mode on!</p>
+                <p class="event-note">Jain food will be lovingly served before sunset.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Day 2 -->
+        <section class="day-block">
+          <div class="day-label-row">
+            <div class="day-label">🎊 Day 2 · Friday</div>
+            <div class="date-pill">13 Feb 2026</div>
+          </div>
+
+          <div class="events">
+            <div class="event-card">
+              <div class="event-icon">🥐</div>
+              <div>
+                <div class="event-title">Breakfast</div>
+                <div class="event-meta">The Westin Kolkata Rajarhat · 7:30 AM onwards</div>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-icon">🐴</div>
+              <div>
+                <div class="event-title">Nikasi</div>
+                <div class="event-meta">Mistika Banquet, Eco Park · 10:00 AM</div>
+                <p class="event-note">Baraat, dhol &amp; full Bollywood entry energy!</p>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-icon">💍</div>
+              <div>
+                <div class="event-title">Varmala</div>
+                <div class="event-meta">Mistika Banquet, Eco Park · 11:45 AM</div>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-icon">🔥</div>
+              <div>
+                <div class="event-title">Phere</div>
+                <div class="event-meta">Mistika Banquet, Eco Park · 12:30 PM</div>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-icon">🍽️</div>
+              <div>
+                <div class="event-title">Lunch</div>
+                <div class="event-meta">Mistika Banquet, Eco Park · 1:00 PM onwards</div>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-icon">🎉</div>
+              <div>
+                <div class="event-title">Reception</div>
+                <div class="event-meta">Mistika Banquet, Eco Park · 5:30 PM onwards</div>
+                <p class="event-note">Hi-tea followed by dinner · Bring your best dance moves.</p>
+                <p class="event-note">Jain food will be lovingly served before sunset.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Day 3 -->
+        <section class="day-block">
+          <div class="day-label-row">
+            <div class="day-label">🌇 Day 3 · Saturday</div>
+            <div class="date-pill">14 Feb 2026</div>
+          </div>
+
+          <div class="events">
+            <div class="event-card">
+              <div class="event-icon">☕</div>
+              <div>
+                <div class="event-title">Breakfast</div>
+                <div class="event-meta">The Westin Kolkata Rajarhat · 7:30 AM onwards</div>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="event-icon">🧳</div>
+              <div>
+                <div class="event-title">Check-out</div>
+                <div class="event-meta">The Westin Kolkata Rajarhat · 11:00 AM</div>
+                <p class="event-note">Hugs, photos &amp; promises to meet again soon ❤️</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="bottom-area">
+        <div class="blessing-text">
+          Your presence means the world to <span>Ashnut &amp; Gunjan</span>. Kindly confirm your attendance.
+        </div>
+
+        <a
+          href="https://wa.link/4mz1nx"
+          class="cta-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💌 RSVP on WhatsApp
+        </a>
+
+        <div class="cta-caption">Tap to send your RSVP directly to the couple.</div>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
